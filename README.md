@@ -26,8 +26,9 @@ Forge 插件显示名：`MHGURecomp Multiplayer Visual Sync`；mod 文件夹：`
 
 ## 安装
 
-从 [Releases](https://github.com/XDfield/MHGURecomp-Multiplayer-Visual-Sync/releases) 下载玩家安装包
-`MHGURecomp-Multiplayer-Visual-Sync_v0.1.0.zip`，将其中的 `MHGURecomp-Multiplayer-Visual-Sync` 文件夹放进游戏目录的 `mods`。
+下载玩家安装包
+[`MHGURecomp-Multiplayer-Visual-Sync_v0.1.0.zip`](https://github.com/XDfield/MHGURecomp-Multiplayer-Visual-Sync/raw/main/release/MHGURecomp-Multiplayer-Visual-Sync_v0.1.0.zip)
+（或从 [Releases](https://github.com/XDfield/MHGURecomp-Multiplayer-Visual-Sync/releases) 下载），将其中的 `MHGURecomp-Multiplayer-Visual-Sync` 文件夹放进游戏目录的 `mods`。
 插件路径应为：
 
 ```
