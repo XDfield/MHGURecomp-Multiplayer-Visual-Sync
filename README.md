@@ -7,7 +7,7 @@ Forge 插件显示名：`MHGURecomp Multiplayer Visual Sync`；mod 文件夹：`
 
 > 仓库地址：https://github.com/XDfield/MHGURecomp-Multiplayer-Visual-Sync
 >
-> 演示视频（Bilibili）：<待填 B 站视频链接>
+> 演示视频（Bilibili）：[BV1SwSJzjECe](https://www.bilibili.com/video/BV1SwSJzjECe)
 >
 ## 功能
 
