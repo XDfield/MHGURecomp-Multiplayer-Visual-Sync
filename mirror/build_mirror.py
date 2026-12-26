@@ -1,21 +1,13 @@
 #!/usr/bin/env python3
 """Build the ModSync Motion Mirror AArch32 Forge NRO (adapted from mhgu-seikret/build_local.py)."""
-import hashlib, json, os, shutil, struct, subprocess
+import hashlib, json, os, struct, subprocess
 from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-def _tool(env_name, exe_name, local_fallback):
-    if os.environ.get(env_name):
-        return os.environ[env_name]
-    p = os.path.expanduser(local_fallback)
-    if os.path.exists(p):
-        return p
-    return shutil.which(exe_name) or p
-
-CC = _tool('ARM_CC', 'arm-none-eabi-gcc', '~/.local/opt/arm-none-eabi-15.2/usr/bin/arm-none-eabi-gcc')
-LD = _tool('ARM_LD', 'arm-none-eabi-ld', '~/.local/opt/arm-none-eabi-15.2/usr/bin/arm-none-eabi-ld')
+CC = os.environ.get('ARM_CC', os.path.expanduser('~/.local/opt/arm-none-eabi-15.2/usr/bin/arm-none-eabi-gcc'))
+LD = os.environ.get('ARM_LD', os.path.expanduser('~/.local/opt/arm-none-eabi-15.2/usr/bin/arm-none-eabi-ld'))
 FLAGS = [
     '-mcpu=cortex-a9', '-marm', '-mfloat-abi=softfp', '-mfpu=neon-vfpv3',
     '-O2', '-ffreestanding', '-fPIC', '-fvisibility=hidden',
@@ -25,7 +17,7 @@ FLAGS = [
 ]
 
 EXPECTED_IMPORTS = {
-    'forge_mem_getMainTextAddr', 'forge_log', 'forge_hook_create',
+    'forge_mem_getMainTextAddr', 'forge_log',
     '_ZN2nn6socket6SocketEiii', '_ZN2nn6socket5CloseEi', '_ZN2nn6socket4BindEiPK8sockaddrj',
     '_ZN2nn6socket6SendToEiPKvjiPK8sockaddrj', '_ZN2nn6socket8RecvFromEiPvjiP8sockaddrPj',
 }
@@ -68,7 +60,7 @@ def main():
                     print('unexpected relocations', s.name, sorted(set(bad)))
         assert struct.unpack_from('<I', raw, 4)[0] == symbols['__mod0'], 'mod0 pointer'
         assert raw[symbols['__mod0']:symbols['__mod0'] + 4] == b'MOD0', 'MOD0 magic'
-        out = HERE / 'modsync_mirror.nro'
+        out = HERE / 'mhgu_multiplayer_visual_sync.nro'
         out.write_bytes(raw)
         details = {'format': 'AArch32 Forge NRO', 'size': len(raw),
                    'sha256': hashlib.sha256(raw).hexdigest(), 'imports': imports,

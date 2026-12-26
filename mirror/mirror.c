@@ -660,7 +660,7 @@ static void extra_proxy_step(uint8_t s, uint8_t id) {
         U dr = p->dep_res[d];
         if (!dr || !(FIELD(U, dr, 0x50u) & 1u)) {
             if (p->wait_ticks == 600u)
-                forge_log(1, "[modsync] extra proxy dep wait slot=%u id=%u dep=%s res=%08x",
+                forge_log(1, "[mhgu-visual-sync] extra proxy dep wait slot=%u id=%u dep=%s res=%08x",
                           (unsigned)s, (unsigned)id, p->dep_name[d], (unsigned)dr);
             return;
         }
@@ -670,7 +670,7 @@ static void extra_proxy_step(uint8_t s, uint8_t id) {
     U r = p->resource;
     if (!r || !(FIELD(U, r, 0x50u) & 1u)) {
         if (p->wait_ticks == 900u)
-            forge_log(1, "[modsync] extra proxy model wait slot=%u id=%u name=%s res=%08x",
+            forge_log(1, "[mhgu-visual-sync] extra proxy model wait slot=%u id=%u name=%s res=%08x",
                       (unsigned)s, (unsigned)id, p->name, (unsigned)r);
         return;
     }
@@ -681,7 +681,7 @@ static void extra_proxy_step(uint8_t s, uint8_t id) {
     if (FIELD(U, obj, 0xf0u) == r && FIELD(U, obj, 0x490u)) {
         p->state = 2u;
     } else {
-        forge_log(1, "[modsync] extra proxy init failed slot=%u id=%u name=%s got=%08x cnt=%u",
+        forge_log(1, "[mhgu-visual-sync] extra proxy init failed slot=%u id=%u name=%s got=%08x cnt=%u",
                   (unsigned)s, (unsigned)id, p->name,
                   (unsigned)FIELD(U, obj, 0xf0u), (unsigned)FIELD(U, obj, 0x490u));
         extra_destroy_proxy(s, id);
@@ -870,7 +870,7 @@ static void actor_draw_hook(U actor, U ctx) {
                     comp_apply_cat(actor, (uint8_t)os);
                 } else if (comp_sig_logs < 4u) {
                     comp_sig_logs++;
-                    forge_log(3, "[modsync] companion signature mismatch slot=%d actor=%08x got=%08x rx=%08x",
+                    forge_log(3, "[mhgu-visual-sync] companion signature mismatch slot=%d actor=%08x got=%08x rx=%08x",
                               os, (unsigned)actor, (unsigned)sig, (unsigned)comp_rx[os].sig);
                 }
             }
@@ -1112,7 +1112,7 @@ static void on_rx(void *ctx, Msync *m, const MsyncHead *h, const uint8_t *body) 
 
 EXPORT void forge_onLoad(PluginInitParam *p) {
     p->major = 2; p->minor = 0; p->patch = 0;
-    const char *t = "ModSync Motion Mirror";
+    const char *t = "MHGURecomp Multiplayer Visual Sync";
     int i = 0;
     for (; t[i] && i < 63; i++) p->name[i] = t[i];
     for (; i < 64; i++) p->name[i] = 0;
@@ -1150,7 +1150,7 @@ EXPORT void forge_onInit(void) {
         fx_tx_seq[i] = 0;
         fx_actor_seen[i] = 0;
     }
-    forge_log(1, "[modsync] mirror init base=%08x start_clip=%08x draw=%u eval=%u/%u fx=%u actor=%u",
+    forge_log(1, "[mhgu-visual-sync] mirror init base=%08x start_clip=%08x draw=%u eval=%u/%u fx=%u actor=%u",
               base, start_clip_addr, orig_draw_model != 0, orig_eval_a != 0, orig_eval_b != 0,
               orig_medicine_fx != 0, orig_actor_draw != 0);
 }
@@ -1161,7 +1161,7 @@ EXPORT void forge_onUpdate(float dt) {
         int r = msync_open(&sync_state, MIRROR_MOD_ID, MSYNC_PORT);
         if (r != 0) return;
         sync_ready = true;
-        forge_log(1, "[modsync] channel open port=%u mod=%u", (unsigned)MSYNC_PORT, MIRROR_MOD_ID);
+        forge_log(1, "[mhgu-visual-sync] channel open port=%u mod=%u", (unsigned)MSYNC_PORT, MIRROR_MOD_ID);
     }
     if (!orig_get_resource && probe_res_hook_tries < 20000u) {
         probe_res_hook_tries++;
@@ -1183,7 +1183,7 @@ EXPORT void forge_onUpdate(float dt) {
                 probe_last_res_fn = real;
                 forge_hook_create((void *)(uintptr_t)real, (void *)get_resource_hook, (void **)&orig_get_resource);
                 if (!orig_get_resource)
-                    forge_log(3, "[modsync] resource hook failed fn=%08x", (unsigned)real);
+                    forge_log(3, "[mhgu-visual-sync] resource hook failed fn=%08x", (unsigned)real);
             }
         }
     }

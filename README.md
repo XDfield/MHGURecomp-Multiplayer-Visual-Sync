@@ -1,6 +1,7 @@
 # MHGURecomp Multiplayer Visual Sync
 
 **MHGURecomp 联机表现同步插件**（Forge 2.0，AArch32 NRO）
+Forge 插件显示名：`MHGURecomp Multiplayer Visual Sync`；mod 文件夹：`MHGURecomp-Multiplayer-Visual-Sync`。
 
 让联机队友也能看到你本地 mod 驱动的动作/姿态/武器位置/坐骑/随从表现，而不需要把 mod 逻辑改写成联机协议。
 
@@ -8,8 +9,6 @@
 >
 > 演示视频（Bilibili）：<待填 B 站视频链接>
 >
-> Forge 内部插件名保持 `ModSync Motion Mirror` / 文件夹 `ModSync_Mirror`，与下面发布的 NRO 保持兼容。
-
 ## 功能
 
 - **武器/人物动作镜像**：把本地猎人的最终动作和 9 个部件（含武器）骨骼按 kind 映射同步到观察端，适配自定义太刀动作（如 EROS）等 mod。
@@ -28,22 +27,23 @@
 ## 安装
 
 从 [Releases](https://github.com/XDfield/MHGURecomp-Multiplayer-Visual-Sync/releases) 下载玩家安装包
-`MHGURecomp-Multiplayer-Visual-Sync_v0.1.0.zip`，将其中的 `ModSync_Mirror` 文件夹放进游戏目录的 `mods`。
+`MHGURecomp-Multiplayer-Visual-Sync_v0.1.0.zip`，将其中的 `MHGURecomp-Multiplayer-Visual-Sync` 文件夹放进游戏目录的 `mods`。
 插件路径应为：
 
 ```
-mods/ModSync_Mirror/romfs/nativeNX/plugins/modsync_mirror.nro
+mods/MHGURecomp-Multiplayer-Visual-Sync/romfs/nativeNX/plugins/mhgu_multiplayer_visual_sync.nro
 ```
 
 并在 `mods/load_order.txt` 末尾或适当位置加入：
 
 ```
-ModSync_Mirror
+MHGURecomp-Multiplayer-Visual-Sync
 ```
 
-也可以单独下载/使用 `release/modsync_mirror.nro` 手动放到上述插件路径。
+也可以单独下载/使用 `release/mhgu_multiplayer_visual_sync.nro` 手动放到上述插件路径。
 
-> 建议放在提供自定义动作的 mod 之后（例如 `MHGU_MHR_LS_EROS`、`Rise ChargeBlade`、`SEIKRET_DEV`、`Rise Mobile Medicine` 等之后；实际只要 ModSync_Mirror 加载即可，但放最后可避免被其他插件覆盖）。
+> 建议放在提供自定义动作的 mod 之后（例如 `MHGU_MHR_LS_EROS`、`Rise ChargeBlade`、`SEIKRET_DEV`、`Rise Mobile Medicine` 等之后；实际只要本插件加载即可，但放最后可避免被其他插件覆盖）。
+> 如果之前装过旧测试目录 `ModSync_Mirror`，请删除旧目录和 `load_order.txt` 里的旧行，避免重复加载。
 
 ## 已测试场景
 
@@ -53,7 +53,7 @@ ModSync_Mirror
   - Rise Mobile Medicine 喝药动作、生效时机同步
   - SEIKRET_DEV 坐骑模型/姿态同步
   - 骑乘随从（Palico）姿态同步
-- 当前发布 NRO 哈希：`d870c08f234730cd7ad0e5b8f12d1b06c037e8e87ea1f6b66fe5b45a4d282480`
+- 当前发布 NRO 哈希：`3b82b704e7e2796903c1f75ebf00cf1241a693009b578253056052b0a9f4fa1c`
 
 ## 已知限制
 
@@ -72,7 +72,7 @@ ModSync_Mirror
 python3 mirror/build_mirror.py
 ```
 
-产物：`mirror/modsync_mirror.nro`（`forge_onLoad/forge_onInit/forge_onUpdate` 入口）。
+产物：`mirror/mhgu_multiplayer_visual_sync.nro`（`forge_onLoad/forge_onInit/forge_onUpdate` 入口）。
 
 ## 协议
 
